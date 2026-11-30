@@ -10,6 +10,7 @@ import compraConfirmada from './vistas/compraConfirmada.js';
 import iniciarSesion from './vistas/iniciarSesion.js';
 import registrarse from './vistas/registrarse.js';
 import libroFormulario from './vistas/libroFormulario.js';
+import pedidos from './vistas/pedidos.js';
 
 /**
  * Mapa de rutas del sitio (lo que va después de # en la URL) -> vista.
@@ -30,4 +31,5 @@ export const rutas = [
     // Cargar y editar libros: solo el dueño de la librería (la misma vista, con o sin :slug).
     { patron: '/libros/nuevo', vista: libroFormulario },
     { patron: '/libros/:slug/editar', vista: libroFormulario },
+    { patron: '/pedidos', vista: pedidos },
 ];

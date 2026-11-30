@@ -1,0 +1,94 @@
+.pedidos-pagina {
+    padding: 2rem 1rem 3rem;
+}
+
+.pedidos-cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.pedidos-resumen {
+    color: #555;
+    margin: 0;
+}
+
+.pedidos-vacio {
+    padding: 1.5rem;
+    background: #f7f7f7;
+    border-radius: 8px;
+}
+
+.pedidos-lista {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.pedido-card {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 1.25rem;
+    background: #fff;
+}
+
+.pedido-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.pedido-card-header h2 {
+    margin: 0 0 0.2rem;
+    font-size: 1.15rem;
+}
+
+.pedido-fecha {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.pedido-total {
+    font-size: 1.2rem;
+}
+
+.pedido-cliente {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.6rem 1.25rem;
+    margin: 0 0 1rem;
+}
+
+.pedido-cliente dt {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.pedido-cliente dd {
+    margin: 0;
+    font-weight: 500;
+}
+
+.pedido-items {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.pedido-items th,
+.pedido-items td {
+    text-align: left;
+    padding: 0.5rem 0.6rem;
+    border-top: 1px solid #eee;
+}
+
+.pedido-items th:not(:first-child),
+.pedido-items td:not(:first-child) {
+    text-align: right;
+}
