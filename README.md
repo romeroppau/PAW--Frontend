@@ -1,12 +1,8 @@
-# PAW--Frontend--TP2
-
-# PAWPrints — Trabajo Práctico 2 - PAW 2026 - UNLu
+# PAWPrints — Frontend (PAW 2026 - UNLu)
 
 ## Introducción
 
-Este repositorio contiene el desarrollo del **Trabajo Práctico N.º 2** de la asignatura **Programación de Aplicaciones Web (PAW)**.
-
-El proyecto consiste en el desarrollo incremental de un sitio web para una librería ficticia denominada **PAWPrints**, desarrollado por el grupo **La 25**.
+Este repositorio contiene el desarrollo incremental del frontend de **PAWPrints**, una librería desarrollada por el grupo **La 25** para la asignatura **Programación de Aplicaciones Web (PAW)**.
 
 En la primera etapa se trabajó sobre la estructura y maquetación del sitio utilizando exclusivamente **HTML5**. En esta segunda etapa se incorporaron los estilos **CSS** necesarios para adaptar las páginas a los wireframes y al manual de identidad visual seleccionado.
 
@@ -252,8 +248,17 @@ Live Server ya está configurado para abrir en `localhost`.
 
 ## Despliegue
 
-Frontend en **Vercel**, API en **Render** (`https://pawprints-api-ehd1.onrender.com`); la base de datos (**Aiven**)
-llega en la próxima entrega.
+Frontend en **Vercel**, API en **Render** (`https://pawprints-api-ehd1.onrender.com`) y base de datos en **Aiven** (MySQL).
+
+## TP4 — Componentes propios, roles y gestión de catálogo
+
+En la cuarta entrega se incorporaron:
+
+* **Carrusel propio** (`js/lib/carousel.js`), **validador reutilizable** (`js/lib/validador.js`) y **zona de carga de tapas por drag & drop** (`js/lib/zonaImagen.js`), sin dependencias externas.
+* **Roles de usuario** (`cliente` / `duenio`): carga (`#/libros/nuevo`) y edición (`#/libros/:slug/editar`) de libros con validación unificada front/back y subida de tapas (local o Cloudinary).
+* **TP5 (en curso)**: persistencia en MySQL (Aiven) y listado de pedidos para el dueño (`#/pedidos`).
+
+Para probar todas las funcionalidades paso a paso, ver [`comoprobar.md`](https://github.com/CristianAnito/PAW-Backend-Libreria/blob/main/comoprobar.md) en el repositorio del backend.
 
 * `js/config.js` elige la URL de la API: `http://localhost:8000/api` en desarrollo y `/api` en producción.
 * `vercel.json` hace que Vercel reenvíe `/api/*` a la API en Render. Para el navegador todo está en el mismo

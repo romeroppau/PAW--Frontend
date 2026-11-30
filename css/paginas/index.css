@@ -37,6 +37,14 @@
     pointer-events: none;
 }
 
+.hero-logo {
+    display: block;
+    width: 110px;
+    height: auto;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+}
+
 .hero-banner h1 {
     font-family: var(--fuente-titulo);
     font-size: 2.2rem;

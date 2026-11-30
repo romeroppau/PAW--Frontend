@@ -13,6 +13,7 @@ export default {
 
     render: () => html`
         <div class="hero-banner">
+            <img class="hero-logo" src="media/logo.png" alt="Logo de PAWPrints" width="110" height="110">
             <h1>Bienvenidos a tu librería de confianza</h1>
             <p>En PAWPrints vas a encontrar tus libros y colecciones favoritas de manera simple, rápida y segura.</p>
         </div>

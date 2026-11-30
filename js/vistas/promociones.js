@@ -83,7 +83,7 @@ export default {
                     </p>
                     <p>
                         Precio:
-                        <data value="0">$10000</data>
+                        <data value="24399">$24.399</data>
                     </p>
                     <button type="button" class="btn-carrito">
                         Añadir al carrito
@@ -99,7 +99,7 @@ export default {
                     </p>
                     <p>
                         Precio:
-                        <data value="0">$12000</data>
+                        <data value="25924">$25.924</data>
                     </p>
                     <button type="button" class="btn-carrito">
                         Añadir al carrito
