@@ -56,6 +56,44 @@ export default {
         const alerta = main.querySelector('[data-alerta]');
         const validador = new Validador(form);
 
+        // Autocompletado desde Open Library (solo al cargar un libro nuevo).
+        const formOpenLibrary = main.querySelector('[data-openlibrary]');
+        if (formOpenLibrary) {
+            const estadoOl = main.querySelector('[data-openlibrary-estado]');
+            const btnOl = formOpenLibrary.querySelector('button[type="submit"]');
+            formOpenLibrary.addEventListener('submit', async (evento) => {
+                evento.preventDefault();
+                const q = formOpenLibrary.elements.q.value.trim();
+                if (!q) {
+                    estadoOl.textContent = 'Ingresá un título o ISBN para buscar.';
+                    return;
+                }
+                estadoOl.textContent = 'Buscando en Open Library...';
+                try {
+                    const { data } = await conBotonDeshabilitado(btnOl, () =>
+                        api(`/libros/openlibrary?q=${encodeURIComponent(q)}`),
+                    );
+                    for (const campo of ['titulo', 'autor', 'genero', 'resumen', 'sinopsis']) {
+                        if (data[campo]) {
+                            form.elements[campo].value = data[campo];
+                            form.elements[campo].dispatchEvent(new Event('input', { bubbles: true }));
+                            validador.revisar(campo);
+                        }
+                    }
+                    estadoOl.textContent = data.cover_url
+                        ? 'Datos precargados. Si no subís una tapa, se usará la de Open Library al guardar.'
+                        : 'Datos precargados desde Open Library (no se encontró tapa).';
+                } catch (error) {
+                    if (error.status === 401) {
+                        sesionVencida();
+                        navegar(rutaDeLogin(rutaDelFormulario()));
+                        return;
+                    }
+                    estadoOl.textContent = error.message || 'No se pudo consultar Open Library.';
+                }
+            });
+        }
+
         // La revisión de la imagen (tipo, peso, medidas) es asíncrona: cuando termina, el validador
         // muestra o quita el error en el campo, como con los demás.
         const tapa = new ZonaImagen(form.elements.tapa, {
@@ -136,6 +174,15 @@ function formulario(generos, libro) {
         ` : html`
             <h1>Cargar un libro</h1>
             <p>Todos los campos son obligatorios, salvo la tapa. El libro aparece en el catálogo apenas lo cargás.</p>
+            <section class="openlibrary-buscador" aria-labelledby="openlibrary-titulo">
+                <h2 id="openlibrary-titulo">Autocompletar desde Open Library</h2>
+                <form data-openlibrary class="openlibrary-form">
+                    <label for="openlibrary-q" class="solo-lectores">Título o ISBN</label>
+                    <input type="search" id="openlibrary-q" name="q" placeholder="Buscar por título o ISBN (ej. 9780140449136)">
+                    <button type="submit">Buscar y autocompletar</button>
+                </form>
+                <p class="ayuda-campo" role="status" data-openlibrary-estado></p>
+            </section>
         `}
 
         <form data-libro>
