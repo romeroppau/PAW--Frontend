@@ -1,6 +1,6 @@
 import { hayLibroPendiente } from '../carrito.js';
 import { html } from '../html.js';
-import { conBotonDeshabilitado, limpiarErrores, mostrarAlerta, mostrarErrores } from '../formularios.js';
+import { activarOjosContrasenia, conBotonDeshabilitado, limpiarErrores, mostrarAlerta, mostrarErrores } from '../formularios.js';
 import { Redireccion } from '../router.js';
 import { iniciarSesion, rutaDeVuelta, sesionInicial, usuario } from '../sesion.js';
 import { USUARIO as R } from '../validaciones.js';
@@ -34,7 +34,10 @@ export default {
                 <input type="text" id="username" name="username" autocomplete="username" required maxlength="${R.EMAIL_MAX}">
 
                 <label for="contrasenia">Contraseña</label>
-                <input type="password" id="contrasenia" name="contrasenia" autocomplete="current-password" required>
+                <div class="campo-password">
+                    <input type="password" id="contrasenia" name="contrasenia" autocomplete="current-password" required>
+                    <button type="button" class="toggle-password" data-ver-contrasenia aria-label="Mostrar contraseña" aria-pressed="false">👁</button>
+                </div>
 
                 <button type="submit">Iniciar sesión</button>
             </form>
@@ -47,6 +50,7 @@ export default {
     montar(main, datos, { navegar, query }) {
         const form = main.querySelector('[data-login]');
         const alerta = main.querySelector('[data-alerta]');
+        activarOjosContrasenia(form);
 
         form.addEventListener('submit', async (evento) => {
             evento.preventDefault();

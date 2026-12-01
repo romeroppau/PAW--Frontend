@@ -63,3 +63,35 @@ export async function conBotonDeshabilitado(boton, accion) {
         if (boton) boton.disabled = false;
     }
 }
+
+/**
+ * Activa los botones [data-ver-contrasenia] dentro de `contenedor` para alternar
+ * entre type="password" y type="text" en el input hermano.
+ */
+export function activarOjosContrasenia(contenedor) {
+    for (const boton of contenedor.querySelectorAll('[data-ver-contrasenia]')) {
+        const input = boton.closest('.campo-password')?.querySelector('input');
+        if (!input) continue;
+        boton.addEventListener('click', () => {
+            const visible = input.type === 'text';
+            input.type = visible ? 'password' : 'text';
+            boton.setAttribute('aria-pressed', String(!visible));
+            boton.setAttribute('aria-label', visible ? 'Mostrar contraseña' : 'Ocultar contraseña');
+            boton.textContent = visible ? '👁' : '🙈';
+        });
+    }
+}
+
+/**
+ * Muestra brevemente "✓ Agregado" en el botón sin sacar al usuario de la página.
+ */
+export function confirmarAgregado(boton) {
+    if (!boton) return;
+    const textoOriginal = boton.dataset.textoOriginal ?? boton.textContent;
+    boton.dataset.textoOriginal = textoOriginal;
+    boton.textContent = '✓ Agregado al carrito';
+    clearTimeout(Number(boton.dataset.timerId));
+    boton.dataset.timerId = String(setTimeout(() => {
+        boton.textContent = textoOriginal;
+    }, 1800));
+}

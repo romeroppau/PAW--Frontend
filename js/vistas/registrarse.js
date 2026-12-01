@@ -1,5 +1,5 @@
 import { html } from '../html.js';
-import { conBotonDeshabilitado, datosDelFormulario, limpiarErrores, mostrarAlerta, mostrarErrores } from '../formularios.js';
+import { activarOjosContrasenia, conBotonDeshabilitado, datosDelFormulario, limpiarErrores, mostrarAlerta, mostrarErrores } from '../formularios.js';
 import { Redireccion } from '../router.js';
 import { registrarse, rutaDeVuelta, sesionInicial, usuario } from '../sesion.js';
 import { USUARIO as R } from '../validaciones.js';
@@ -42,13 +42,19 @@ export default {
                    title="Solo números y espacios, con + inicial opcional">
 
             <label for="contrasenia">Contraseña</label>
-            <input type="password" id="contrasenia" name="contrasenia" autocomplete="new-password" required
-                   minlength="${R.CONTRASENIA_MIN}" maxlength="${R.CONTRASENIA_MAX}" pattern="${R.CONTRASENIA_PATRON}"
-                   title="Al menos ${R.CONTRASENIA_MIN} caracteres, con una letra y un número" aria-describedby="ayuda-contrasenia">
+            <div class="campo-password">
+                <input type="password" id="contrasenia" name="contrasenia" autocomplete="new-password" required
+                       minlength="${R.CONTRASENIA_MIN}" maxlength="${R.CONTRASENIA_MAX}" pattern="${R.CONTRASENIA_PATRON}"
+                       title="Al menos ${R.CONTRASENIA_MIN} caracteres, con una letra y un número" aria-describedby="ayuda-contrasenia">
+                <button type="button" class="toggle-password" data-ver-contrasenia aria-label="Mostrar contraseña" aria-pressed="false">👁</button>
+            </div>
             <p class="ayuda-campo" id="ayuda-contrasenia">Mínimo ${R.CONTRASENIA_MIN} caracteres, con al menos una letra y un número.</p>
 
             <label for="confirmar_contrasenia">Confirmar contraseña</label>
-            <input type="password" id="confirmar_contrasenia" name="confirmar_contrasenia" autocomplete="new-password" required>
+            <div class="campo-password">
+                <input type="password" id="confirmar_contrasenia" name="confirmar_contrasenia" autocomplete="new-password" required>
+                <button type="button" class="toggle-password" data-ver-contrasenia aria-label="Mostrar contraseña" aria-pressed="false">👁</button>
+            </div>
 
             <button type="submit">Registrarse</button>
         </form>
@@ -60,6 +66,7 @@ export default {
     montar(main, datos, { navegar, query }) {
         const form = main.querySelector('[data-registro]');
         const alerta = main.querySelector('[data-alerta]');
+        activarOjosContrasenia(form);
         const contrasenia = form.elements.contrasenia;
         const confirmacion = form.elements.confirmar_contrasenia;
 
