@@ -37,16 +37,22 @@ export default {
             <h2>Nuestros libros más vendidos del mes</h2>
             <div class="grid-mas-vendidos">
                 <article>
-                    <img src="media/librosmasvendidos/libro1.png" alt="Portada de La psicología del dinero" width="100" height="100">
-                    <p>La psicología del dinero - Morgan Housel</p>
+                    <a href="#/catalogo">
+                        <img src="media/librosmasvendidos/libro1.png" alt="Portada de La psicología del dinero" width="100" height="100">
+                        <p>La psicología del dinero - Morgan Housel</p>
+                    </a>
                 </article>
                 <article>
-                    <img src="media/librosmasvendidos/libro2.png" alt="Portada de La paciente silenciosa" width="100" height="100">
-                    <p>La paciente silenciosa - Alex Michaelides</p>
+                    <a href="#/catalogo">
+                        <img src="media/librosmasvendidos/libro2.png" alt="Portada de La paciente silenciosa" width="100" height="100">
+                        <p>La paciente silenciosa - Alex Michaelides</p>
+                    </a>
                 </article>
                 <article>
-                    <img src="media/librosmasvendidos/libro3.png" alt="Portada de El principito" width="100" height="100">
-                    <p>El principito - Antoine de Saint-Exupéry</p>
+                    <a href="#/catalogo/el-principito">
+                        <img src="media/librosmasvendidos/libro3.png" alt="Portada de El principito" width="100" height="100">
+                        <p>El principito - Antoine de Saint-Exupéry</p>
+                    </a>
                 </article>
             </div>
         </section>

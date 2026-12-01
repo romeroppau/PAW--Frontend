@@ -1,7 +1,7 @@
 import { api } from '../api.js';
 import { borrarBusquedas, guardarBusqueda, ultimasBusquedas } from '../busquedas.js';
 import { agregarOIniciarSesion } from '../carrito.js';
-import { conBotonDeshabilitado, mostrarAlerta } from '../formularios.js';
+import { conBotonDeshabilitado, confirmarAgregado, mostrarAlerta } from '../formularios.js';
 import { dinero, html, urlTapa } from '../html.js';
 import { esDuenio, sesionInicial } from '../sesion.js';
 
@@ -407,15 +407,17 @@ export default {
             subirALaLista();
         });
 
-        // Añadir al carrito y llevar al carrito (sin sesión, primero lleva a iniciar sesión).
+        // Añadir al carrito sin salir del catálogo para poder seguir comprando.
         // Un solo listener en la lista (delegación): sirve también para las tarjetas que dibuje actualizar().
         lista.addEventListener('submit', async (evento) => {
             const form = evento.target.closest('[data-agregar]');
             if (!form) return;
             evento.preventDefault();
+            const boton = form.querySelector('button');
             try {
-                await conBotonDeshabilitado(form.querySelector('button'),
-                    () => agregarOIniciarSesion(form.elements.libro.value, navegar));
+                const agregado = await conBotonDeshabilitado(boton,
+                    () => agregarOIniciarSesion(form.elements.libro.value, navegar, { irAlCarrito: false }));
+                if (agregado) confirmarAgregado(boton);
             } catch (error) {
                 mostrarAlerta(main.querySelector('[data-alerta]'), error.message);
             }

@@ -87,13 +87,13 @@ export async function exigirSesion(volver, accion) {
  * - Sin sesión: recuerda el libro y lleva a iniciar sesión; después vuelve al carrito, que lo agrega.
  * Si la sesión venció mientras navegaba, la API responde 401 y se hace lo mismo.
  */
-export async function agregarOIniciarSesion(slug, navegar) {
+export async function agregarOIniciarSesion(slug, navegar, { irAlCarrito = true } = {}) {
     await sesionInicial();
     if (usuario()) {
         try {
             await agregarAlCarrito(slug);
-            navegar('/carrito');
-            return;
+            if (irAlCarrito) navegar('/carrito');
+            return true;
         } catch (error) {
             if (error.status !== 401) throw error;
             sesionVencida();
@@ -105,4 +105,5 @@ export async function agregarOIniciarSesion(slug, navegar) {
         // sin sessionStorage: igual se pide el inicio de sesión
     }
     navegar(rutaDeLogin('/carrito'));
+    return false;
 }
