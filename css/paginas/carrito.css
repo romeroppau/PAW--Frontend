@@ -4,7 +4,7 @@ envolvía "seccion-carrito" y "seccion-resumen". Ese div ya no está en el
 HTML, así que esas reglas quedaron sin efecto. Acá reconstruimos el layout
 apuntando directo a "main", con el mismo patrón mobile-first que
 formulario.css y contacto.css. */
-/*Estillo del carrito*/
+
 
 /* ── Layout base mobile: 1 sola columna ── */
 main {
