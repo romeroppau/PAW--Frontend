@@ -75,11 +75,13 @@
 }
 
 /* ─── SECCIONES GENERALES ─── */
-main > section {
+main > section,
+main > [itemscope] > section {
     margin-bottom: 3.5rem;
 }
 
-main > section h2 {
+main > section h2,
+main > [itemscope] > section h2 {
     font-family: var(--fuente-titulo);
     font-size: 1.5rem;
     color: var(--color-morado);
@@ -89,7 +91,8 @@ main > section h2 {
     font-weight: 700;
 }
 
-main > section h2::after {
+main > section h2::after,
+main > [itemscope] > section h2::after {
     content: "";
     position: absolute;
     bottom: 0;
@@ -105,6 +108,7 @@ main > section h2::after {
     display: grid;
     grid-template-columns: 1fr;
     gap: 2rem;
+    margin-top: 3.5rem;
 }
 
 @media (min-width: 768px) {
@@ -164,12 +168,22 @@ main > section h2::after {
     box-shadow: 0 8px 24px rgba(92, 6, 140, 0.15);
 }
 
+.grid-mas-vendidos article a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    text-decoration: none;
+    color: inherit;
+}
+
 .grid-mas-vendidos article img {
+    display: block;
     width: 100%;
     max-width: 160px;
     height: 220px;
     object-fit: contain;
-    margin-bottom: 1.25rem;
+    margin: 0 auto 1.25rem;
     border-radius: 8px;
     box-shadow: 0 4px 10px rgba(0,0,0,0.12);
     transition: transform var(--transicion);
