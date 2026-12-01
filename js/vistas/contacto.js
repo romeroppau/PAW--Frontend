@@ -18,14 +18,15 @@ export default {
             </p>
         </section>
 
-        <section class="informacion-contacto">
+        <section class="informacion-contacto" itemscope itemtype="https://schema.org/BookStore">
+            <meta itemprop="name" content="PAWPrints">
             <h2>Encontranos</h2>
             <article>
                 <!-- Los íconos son decorativos: aria-hidden evita que el lector de pantalla los lea. -->
                 <span class="icono-contacto" aria-hidden="true">⌖</span>
                 <h3>Visitá nuestra librería</h3>
-                <address>
-                    Av. Principal 123, Luján
+                <address itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
+                    <span itemprop="streetAddress">Av. Principal 123</span>, <span itemprop="addressLocality">Luján</span>
                 </address>
                 <!-- Enlaces de relleno (en el TP2 eran href="#", que en el SPA llevaría al inicio). -->
                 <a href="#/contacto">
@@ -35,7 +36,7 @@ export default {
             <article>
                 <span class="icono-contacto" aria-hidden="true">☎</span>
                 <h3>Hablemos</h3>
-                <p>
+                <p itemprop="telephone">
                     02323-123456
                 </p>
                 <a href="tel:02323123456">
@@ -45,7 +46,7 @@ export default {
             <article>
                 <span class="icono-contacto" aria-hidden="true">@</span>
                 <h3>Escribinos</h3>
-                <p>
+                <p itemprop="email">
                     contacto@pawprints.com
                 </p>
                 <a href="mailto:contacto@pawprints.com">

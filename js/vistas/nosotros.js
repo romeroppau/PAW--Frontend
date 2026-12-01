@@ -17,9 +17,10 @@ export default {
     claseMain: 'nosotros-main', // clase del <main> usada por nosotros.css
 
     render: () => html`
-        <section class="presentacion-nosotros">
+        <section class="presentacion-nosotros" itemscope itemtype="https://schema.org/BookStore">
+            <meta itemprop="name" content="PAWPrints">
             <h1>Conocé PAWprints</h1>
-            <p>
+            <p itemprop="description">
                 Una librería creada por lectores, para lectores.
             </p>
         </section>

@@ -96,14 +96,18 @@ function armarCsv(libros) {
 
 // Tarjeta de un libro del listado.
 const tarjetaLibro = (libro) => html`
-    <article>
-        <a href="#/catalogo/${encodeURIComponent(libro.slug)}">
-            <img src="${urlTapa(libro)}" alt="Portada de ${libro.title}" width="150">
+    <article itemprop="itemListElement" itemscope itemtype="https://schema.org/Book">
+        <a href="#/catalogo/${encodeURIComponent(libro.slug)}" itemprop="url">
+            <img src="${urlTapa(libro)}" itemprop="image" alt="Portada de ${libro.title}" width="150">
         </a>
-        <h2>${libro.title}</h2>
-        <p>${libro.author}</p>
-        <p><strong>Precio:</strong> ${dinero(libro.price)}</p>
-        <p>${libro.summary}</p>
+        <h2 itemprop="name">${libro.title}</h2>
+        <p itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">${libro.author}</span></p>
+        <p itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+            <strong>Precio:</strong> <span itemprop="price" content="${Math.round(libro.price)}">${dinero(libro.price)}</span>
+            <meta itemprop="priceCurrency" content="ARS">
+            <link itemprop="availability" href="https://schema.org/InStock">
+        </p>
+        <p itemprop="description">${libro.summary}</p>
         ${esDuenio() ? html`
             <!-- Con varios "Editar" en la página, el título (solo para lectores de pantalla) dice cuál. -->
             <p><a href="#/libros/${encodeURIComponent(libro.slug)}/editar" class="btn-editar">Editar<span class="solo-lectores"> «${libro.title}»</span></a></p>
@@ -194,7 +198,7 @@ export default {
             <p class="alerta-error" role="alert" hidden data-alerta></p>
 
             <p class="sin-resultados" hidden data-sin-resultados>No encontramos libros que coincidan con tu búsqueda.</p>
-            <section id="catalogo" data-lista></section>
+            <section id="catalogo" data-lista itemscope itemtype="https://schema.org/ItemList"></section>
 
             <nav class="paginacion" aria-label="Páginas del catálogo" data-paginacion></nav>
         `;

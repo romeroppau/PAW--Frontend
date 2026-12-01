@@ -12,11 +12,13 @@ export default {
     estilos: ['css/paginas/index.css'],
 
     render: () => html`
-        <div class="hero-banner">
-            <img class="hero-logo" src="media/logo.png" alt="Logo de PAWPrints" width="110" height="110">
-            <h1>Bienvenidos a tu librería de confianza</h1>
-            <p>En PAWPrints vas a encontrar tus libros y colecciones favoritas de manera simple, rápida y segura.</p>
-        </div>
+        <div itemscope itemtype="https://schema.org/BookStore">
+            <meta itemprop="name" content="PAWPrints">
+            <div class="hero-banner">
+                <img class="hero-logo" itemprop="logo" src="media/logo.png" alt="Logo de PAWPrints" width="110" height="110">
+                <h1>Bienvenidos a tu librería de confianza</h1>
+                <p itemprop="description">En PAWPrints vas a encontrar tus libros y colecciones favoritas de manera simple, rápida y segura.</p>
+            </div>
 
         <section class="info-callout reserva-callout">
             <h2>Comprá desde donde estés</h2>
@@ -54,7 +56,9 @@ export default {
                 <h2>Visitanos</h2>
                 <p>
                     Además de nuestra tienda online, podés encontrarnos en nuestra tienda física en:
-                    <strong>Av. Principal 123, Luján</strong>. ¡Vení a conocernos y charlar de libros!
+                    <strong itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
+                        <span itemprop="streetAddress">Av. Principal 123</span>, <span itemprop="addressLocality">Luján</span>
+                    </strong>. ¡Vení a conocernos y charlar de libros!
                 </p>
             </section>
             <section class="info-callout">
@@ -63,6 +67,7 @@ export default {
                     Tenemos novedades todas las semanas. Descubrí las últimas incorporaciones a nuestro catálogo y promociones exclusivas de la página para nuestra comunidad lectora.
                 </p>
             </section>
+        </div>
         </div>
     `,
 

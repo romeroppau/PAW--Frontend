@@ -72,34 +72,36 @@ export default {
         </aside>
         <section class="lista-promociones" aria-labelledby="promociones-heading">
             <h2 id="promociones-heading">Promociones</h2>
-            <div class="productos-promocion">
-                <article class="promocion">
-                    <h3>El monje que vendió su Ferrari</h3>
+            <div class="productos-promocion" itemscope itemtype="https://schema.org/ItemList">
+                <article class="promocion" itemprop="itemListElement" itemscope itemtype="https://schema.org/Book">
+                    <h3 itemprop="name">El monje que vendió su Ferrari</h3>
                     <figure>
-                        <img src="media/libros/monje-ferrari.jpg" alt="Portada de El monje que vendió su Ferrari" width="150">
+                        <img src="media/libros/monje-ferrari.jpg" itemprop="image" alt="Portada de El monje que vendió su Ferrari" width="150">
                     </figure>
                     <p class="descuento">
                         <mark>-20%</mark>
                     </p>
-                    <p>
+                    <p itemprop="offers" itemscope itemtype="https://schema.org/Offer">
                         Precio:
-                        <data value="24399">$24.399</data>
+                        <data itemprop="price" value="24399">$24.399</data>
+                        <meta itemprop="priceCurrency" content="ARS">
                     </p>
                     <button type="button" class="btn-carrito">
                         Añadir al carrito
                     </button>
                 </article>
-                <article class="promocion">
-                    <h3>El poder del ahora</h3>
+                <article class="promocion" itemprop="itemListElement" itemscope itemtype="https://schema.org/Book">
+                    <h3 itemprop="name">El poder del ahora</h3>
                     <figure>
-                        <img src="media/libros/poder-ahora.jpg" alt="Portada de El poder del ahora" width="150">
+                        <img src="media/libros/poder-ahora.jpg" itemprop="image" alt="Portada de El poder del ahora" width="150">
                     </figure>
                     <p class="descuento">
                         <mark>-15%</mark>
                     </p>
-                    <p>
+                    <p itemprop="offers" itemscope itemtype="https://schema.org/Offer">
                         Precio:
-                        <data value="25924">$25.924</data>
+                        <data itemprop="price" value="25924">$25.924</data>
+                        <meta itemprop="priceCurrency" content="ARS">
                     </p>
                     <button type="button" class="btn-carrito">
                         Añadir al carrito

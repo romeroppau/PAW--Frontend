@@ -270,3 +270,14 @@ Para probar todas las funcionalidades paso a paso, ver [`comoprobar.md`](https:/
   los POST cuyo `Origin` no esté en esa lista (protección CSRF).
 * El plan gratis de Render se duerme tras 15 minutos sin uso: la primera petición puede tardar entre 30 y 60 segundos.
 
+
+## Microdata (Schema.org — TP5)
+
+Se incorporó microdata semántica de [Schema.org](https://schema.org/) en las vistas del sitio:
+
+* **¿Toda la microdata es estática?**
+  No. La microdata de la librería/sucursal (`BookStore` en Inicio, Nosotros y Contacto) es estática porque describe al comercio, mientras que en el **catálogo** (`js/vistas/catalogo.js`) y en la **ficha del libro** (`js/vistas/libro.js`) es **dinámica**: los atributos (`name`, `author`, `genre`, `price`, `image`, `url`) se generan en tiempo de ejecución con los datos devueltos por la API.
+* **¿Cómo decidimos en qué página es importante la microdata de ciertos objetos?**
+  Cada página debe marcar únicamente la entidad que representa su contenido principal, evitando repetir datos redundantes en todas las vistas. Por ejemplo, la microdata de la librería y su sucursal (`https://schema.org/BookStore` con `address`, `telephone`, `email`) se incluye en **Inicio**, **Nosotros** y **Contacto**, pero no en el carrito, login o ficha individual de un libro.
+* **En los listados de libros, ¿qué tipo de objetos son?**
+  No son publicidades: el listado completo es un **`ItemList`** (`https://schema.org/ItemList`) y cada tarjeta es un elemento (`itemprop="itemListElement"`) de tipo **`Book`** (`https://schema.org/Book`) asociado a su **`Offer`** (`https://schema.org/Offer` con `price`, `priceCurrency="ARS"` y `availability`), tanto en `catalogo.js` como en `promociones.js`.

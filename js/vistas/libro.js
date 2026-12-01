@@ -29,14 +29,14 @@ export default {
         const aviso = Object.keys(AVISOS).find((clave) => query.get(clave) === '1');
         return html`
             ${aviso && html`<p class="alerta-exito" role="status">${AVISOS[aviso]}</p>`}
-            <article>
+            <article itemscope itemtype="https://schema.org/Book">
                 <section>
-                    <img src="${urlTapa(libro)}" alt="Portada de ${libro.title}" width="300">
+                    <img src="${urlTapa(libro)}" itemprop="image" alt="Portada de ${libro.title}" width="300">
                 </section>
                 <section>
-                    <h1>${libro.title}</h1>
-                    <h2>${libro.author}</h2>
-                    <p>${libro.summary}</p>
+                    <h1 itemprop="name">${libro.title}</h1>
+                    <h2 itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">${libro.author}</span></h2>
+                    <p itemprop="description">${libro.summary}</p>
 
                     <h3>Sinopsis</h3>
                     <p>${libro.synopsis}</p>
@@ -44,9 +44,13 @@ export default {
                     <h3>Información del libro</h3>
                     <ul>
                         <li>Autor: ${libro.author}</li>
-                        <li>Género: ${libro.genre}</li>
+                        <li>Género: <span itemprop="genre">${libro.genre}</span></li>
                     </ul>
-                    <p>Precio: ${dinero(libro.price)}</p>
+                    <p itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+                        Precio: <span itemprop="price" content="${Math.round(libro.price)}">${dinero(libro.price)}</span>
+                        <meta itemprop="priceCurrency" content="ARS">
+                        <link itemprop="availability" href="https://schema.org/InStock">
+                    </p>
 
                     ${esDuenio() ? html`
                         <p><a href="#/libros/${encodeURIComponent(libro.slug)}/editar" class="btn-editar">Editar libro</a></p>
